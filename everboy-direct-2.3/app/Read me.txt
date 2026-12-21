@@ -1,0 +1,126 @@
+EverBoy Direct 2.3  |  Mk1 artwork  |  Mega EverDrive Pro
+
+Choose one parent folder. EverBoy shows both destinations and creates
+each folder when you convert a game for that system. Copy each folder
+intact to your SD card. Keep Game Boy and Game Boy Color separate
+because they use different mapper.rbf files.
+
+The cartridge press runs automatically during conversion.
+SOUND toggles effects and remembers the setting on this PC.
+The animation runs independently, so you can use the results as soon
+as the conversion finishes. The command line stays silent.
+
+First public release. Experimental saves and RTC. Back up saves first.
+https://github.com/MisterPezz82/EverBoy
+
+Unzip the app into a writable folder. Open EverBoy Direct.exe, choose
+your output folder and press Convert folder or Choose files. Dragging
+folders, GB, GBC and ZIP files onto the window or EXE works too.
+Conversion starts immediately and includes subfolders. No installation,
+Game Boy BIOS, 32X or FPGA tools are needed.
+
+The default output is EverBoy MD beside the app. Copy it to the SD card.
+Each system has one shared mapper.rbf. Keep it beside all the games in
+that folder. If you split the collection, copy the matching mapper into
+each subfolder. Open a game's .md in the normal EverDrive menu.
+The game is embedded and is uploaded directly without a second SD read.
+
+The original cartridge header determines the system. Dual-mode games
+use Color. Identical outputs are skipped. Name conflicts receive a
+suffix. Conflicting mappers stay untouched. Save report writes a text
+log with full paths and any skipped games.
+
+Controls
+  D-pad       Move
+  B           Game Boy A
+  A           Game Boy B
+  C           Select
+  Start       Start
+  Start + A   Pause or resume
+  Start + C   Next GB palette or GBC shell colour
+  X / Y / Z   Previous / default / next on a six-button pad
+  A + B + C + Start   Reload game
+
+Game Boy starts in DMG olive. Start + C cycles through grey, cool blue,
+mint, amber and lavender, then returns to olive. The battery light on
+the bezel is decorative.
+
+Game Boy Color keeps automatic game colours. Cycle the plastic shell
+through blue, grape, berry, kiwi, yellow and teal. Y returns to blue.
+Start + B goes through to the game. The chosen shell or GB palette
+resets on reload. Dense GBC scenes may still lose colours because
+each tile can use only one palette.
+Both systems keep the full 160 by 144 game area and hide debug counters.
+
+Checking frame rates on 60 Hz systems
+
+To show or hide frame rates, tap Mode on a six-button pad. Alternatively
+press Start+A to pause, release both, tap B, then press Start+A to resume.
+The left two digits show Game Boy LCD frames per second. The right two
+show Mega Drive page flips per second. Allow a couple of seconds after
+unpausing. Both values should usually be 59 or 60 during steady play.
+A difference of one can come from the sampling window. A sustained gap
+means fewer images are reaching the screen. The counts include frames
+where the game itself has not moved anything.
+
+The converter reports success if at least one game was created or
+already matched the output. Skipped items still show a reason in the
+results and report. A cancelled job is marked Stopped. The command
+line returns 0 for success, 1 for no usable results and 2 for errors
+that prevent the job from running.
+
+The Colour launcher can read 4 MiB packages through a sliding window.
+It reduces redundant VRAM writes by comparing each 8x8 tile against
+the same back page. The colour update is enabled by default.
+GBC MBC5 rumble cartridges use ordinary banking with vibration disabled.
+
+MBC3 real-time clock
+The converter recognises timer types 0F and 10. Pokemon Gold asks for
+the time when you begin a new game. Enter the current local time and
+weekday. The game has a day counter, hours, minutes and seconds.
+The launcher uses the EverDrive calendar to calculate elapsed time.
+
+A timer game requests the EverDrive's date and time just once, after
+upload. EVERDRIVE CLOCK and the time mean that it replied. The game
+can set its own time without adjusting the hardware clock. The mapper
+runs a local counter even while gameplay is paused. Reopening a game
+applies the elapsed time if the saved clock and the new reading are
+available. The real cartridge and its handling of this 16-bit backup
+format still need testing. Avoid using valuable saves for the test.
+
+LOCAL CLOCK ONLY means the clock request timed out, returned invalid
+data, or was skipped. The counter runs during play but cannot account
+for time spent powered off. Hold C through loading to skip the clock
+request. This is also a way to test a launch problem. L9 means the
+launcher could not initialise the RTC mapper.
+
+Experimental battery saves
+The results list shows SRAM and the number of bytes for supported
+battery-backed games. Session only means that no persistent save is
+requested. This build does not add save states or a save feature to
+games without one. Rumble and special accessories are unsupported.
+
+Only use this with disposable progress until tested on your cartridge.
+Use a unique game filename and keep it stable. Back up existing saves
+before testing. Save normally in the game, let it finish, return to
+the EverDrive menu, run another game, then reopen the first game from
+the menu. Check it again after a power cycle. Reload alone cannot test
+the firmware's per-game save handling. The software simulations cannot
+confirm SD backup or restore on your specific EverDrive firmware.
+
+Troubleshooting
+L7 means the SRAM header is inconsistent. Reconvert the original.
+L8 means the launcher could not enable the new mapper's backup memory.
+Check the matching mapper.rbf. On an error press C to retry.
+Load time varies with game size and compression.
+
+ROM-only, MBC1, MBC2, MBC3 and MBC5 are recognised. GBC can use up to
+4 MiB expanded and a 4 MiB package. DMG can use up to 8 MiB expanded
+with a 2 MiB package. Cartridge and RAM limits apply. The firmware
+must load the entire file. The larger window, RTC persistence, game
+compatibility and performance still need testing on a real cartridge.
+
+Optional command line for PowerShell
+& '.\EverBoy Direct.exe' --batch 'D:\EverBoy MD' 'D:\My ROMs' | Out-Host
+
+Keep personal conversions private. See LICENSES.txt and the source at the link above.

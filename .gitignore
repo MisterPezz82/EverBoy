@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.gb
+*.gbc
+*.sav
+*.srm
+*.zip
+*.exe
+*.log
+*.npy
+*.in
+*.raw
+*.vcd
+EverBoy MD/
+everboy-direct-2.3/build/
+everdrive-*/build/
+everboy-direct-2.3/app/*
+!everboy-direct-2.3/app/Read me.txt
+!everboy-direct-2.3/app/LICENSES.txt

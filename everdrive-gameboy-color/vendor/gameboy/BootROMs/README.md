@@ -1,0 +1,2 @@
+# Open-source startup code
+Adapted by MiSTer from [SameBoy](https://github.com/LIJI32/SameBoy), with MIT notices in the assembly. EverBoy uses the fast startup path. The public version uses a blank 384-byte image encoded in blank.rle, preserving the layout of the upstream colour program. Unused compiled variants are omitted. With compatible RGBDS and make, run `make bin/dmg_boot.bin bin/cgb_boot.bin` in this directory to assemble the two variants. The FPGA preparation scripts read the checked-in binaries directly.

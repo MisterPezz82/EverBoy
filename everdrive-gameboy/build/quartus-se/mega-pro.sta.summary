@@ -1,0 +1,113 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'CLK'
+Slack : 0.924
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'GB_CLK'
+Slack : 1.106
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'FCI_SCK'
+Slack : 7.368
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'GB_CLK'
+Slack : 0.360
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'CLK'
+Slack : 0.433
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'FCI_SCK'
+Slack : 0.456
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLK'
+Slack : 9.614
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'FCI_SCK'
+Slack : 9.702
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'GB_CLK'
+Slack : 19.690
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'GB_CLK'
+Slack : 1.605
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'CLK'
+Slack : 1.887
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'FCI_SCK'
+Slack : 7.483
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'GB_CLK'
+Slack : 0.373
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'CLK'
+Slack : 0.383
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'FCI_SCK'
+Slack : 0.406
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLK'
+Slack : 9.615
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'FCI_SCK'
+Slack : 9.724
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'GB_CLK'
+Slack : 19.572
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'CLK'
+Slack : 5.597
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'GB_CLK'
+Slack : 5.753
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'FCI_SCK'
+Slack : 9.355
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'GB_CLK'
+Slack : 0.001
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'CLK'
+Slack : 0.163
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'FCI_SCK'
+Slack : 0.185
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLK'
+Slack : 9.209
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'FCI_SCK'
+Slack : 9.229
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'GB_CLK'
+Slack : 19.687
+TNS   : 0.000
+
+------------------------------------------------------------
