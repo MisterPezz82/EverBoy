@@ -168,12 +168,12 @@ module top(
     `endif
     assign MD_DOEn=1'b0;
     wire [1:0] rom_page;
-    // Preserve the boot vectors, metadata and console header at all times.
-    // The 68K runs in WRAM and slides the overlapping upload window 1 MiB
-    // at a time, so a variable-length record never straddles a switch.
     `ifdef EVERBOY_SE
-    wire [1:0] src_mb = MD_A[20] ? (rom_page+2'd1) : MD_A[19] ? rom_page : 2'd0;
-    assign PSR0_A={1'b0,src_mb,MD_A[19:1]};
+    // EDAPP: 16 KiB launcher followed by up to 4 MiB raw. Keep vectors fixed.
+    // Page 3 must carry into physical MiB 4 instead of wrapping to zero.
+    wire [2:0] src_mb = MD_A[20] ? ({1'b0,rom_page}+3'd1) :
+                         MD_A[19] ? {1'b0,rom_page} : 3'd0;
+    assign PSR0_A={src_mb,MD_A[19:1]};
     `else
     assign PSR0_A={1'b0,MD_A[21:1]};
     `endif

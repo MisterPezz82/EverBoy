@@ -2,6 +2,7 @@
 // Genesis bus/register bridge. PSRAM0 remains a normal host ROM; PSRAM1 holds
 // the GB cartridge, loaded from byte 0x800000 of the packed Genesis image.
 module everboy_mapper(
+    output reg [1:0] rom_page=0,
     input clk,input console_reset,
     input [23:1] md_a,input [15:0] md_din,
     input md_as_n,input md_oe_n,input md_we_lo_n,input md_we_hi_n,input md_ce_n,
@@ -48,9 +49,11 @@ module everboy_mapper(
     always @(posedge clk) begin
         write_sync<={write_sync[1:0],write_request};
         acquire<=0; release_frame<=0; clear_dirty<=0;
-        if(console_reset) begin control<=0; joy<=0; battery<=0; end
+        if(console_reset) begin rom_page<=0; control<=0; joy<=0; battery<=0; end
         else if(register_write) case(md_a[4:1])
-            2: control<=md_din;
+            2: begin control<=md_din;rom_page<=0;end
+            10: if(!control[0] && md_din[15:2]==14'h2d00)
+                    rom_page<=md_din[1:0];
             3: joy<=md_din[7:0];
             4: mapper<=md_din[2:0];
             5: rom_mask<=md_din[8:0];
@@ -131,6 +134,7 @@ module everboy_mapper(
         11: register_data=16'h5345; // "SE" build identity
         `endif
         13: register_data=battery?16'h5341:16'h0000;
+        14: register_data={14'h2d00,rom_page}; // EDAPP window readback
         15: register_data=rtc_status;
         default: register_data=0;
     endcase

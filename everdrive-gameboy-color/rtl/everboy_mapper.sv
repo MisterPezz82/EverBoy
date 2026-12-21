@@ -62,7 +62,7 @@ module everboy_mapper(
             8: acquire<=1;
             9: release_frame<=1;
             14: uniform_color<=md_din[0];
-            10: if(!control[0] && md_din[15:2]==14'h2d00 && md_din[1:0]!=3)
+            10: if(!control[0] && md_din[15:2]==14'h2d00)
                     rom_page<=md_din[1:0];
             12: clear_dirty<=1;
             // Direct host arms backup only after verifying its complete payload.
@@ -168,6 +168,7 @@ module everboy_mapper(
         12: register_data=rates;
         `endif
         13: register_data=battery?16'h5341:16'h0000;
+        14: register_data={14'h2d00,rom_page}; // EDAPP window readback
         15: register_data=rtc_status;
         default: register_data=0;
     endcase

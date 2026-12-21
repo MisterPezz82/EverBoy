@@ -167,7 +167,12 @@ module top(
     assign MD_D=MD_DDIR?(host_rom_sel?PSR0_D:mapper_dout):16'hzzzz;
     `endif
     assign MD_DOEn=1'b0;
-    assign PSR0_A={1'b0,MD_A[21:1]};
+    wire [1:0] rom_page;
+    // EDAPP: 16 KiB launcher followed by up to 4 MiB raw. Keep vectors fixed.
+    // Page 3 must carry into physical MiB 4 instead of wrapping to zero.
+    wire [2:0] src_mb = MD_A[20] ? ({1'b0,rom_page}+3'd1) :
+                         MD_A[19] ? {1'b0,rom_page} : 3'd0;
+    assign PSR0_A={src_mb,MD_A[19:1]};
     assign PSR0_D=16'hzzzz;
     `ifdef EVERBOY_REFERENCE_BOOT
     `ifdef EVERBOY_SE
@@ -266,7 +271,7 @@ module top(
     assign BRM_UBn=1'b1;
     `endif
     wire [15:0] audio_l,audio_r;
-    everboy_mapper mapper(.clk(CLK),.console_reset(console_reset),
+    everboy_mapper mapper(.rom_page(rom_page),.clk(CLK),.console_reset(console_reset),
         .md_a(MD_A),.md_din(MD_D),.md_as_n(MD_ASn),.md_oe_n(MD_OEn),
         .md_we_lo_n(MD_WELn),.md_we_hi_n(MD_WEHn),.md_ce_n(MD_CELn),
         .md_dout(mapper_dout),.drive_md(mapper_drive),.host_rom_sel(host_rom_sel),

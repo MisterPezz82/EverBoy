@@ -30,12 +30,15 @@ def provision():
     return root
 
 def build(browser=False,compressed=False,reference_boot=False,startup_reset=False,se=False):
+    from prepare import prepare
+    generated=prepare()
+    (generated/'memory_quartus.sv').write_text((ROOT/'rtl/memory.sv').read_text().split('// Verilog-facing save-state')[0])
     root=provision()
-    project=CACHE/'public-everdrive-gameboy'
+    project=CACHE/'edapp3-everdrive-gameboy'
     # Exclude generated C++ objects and Quartus's mutable databases; never modify
     # the user's installed Quartus or other WSL toolchains.
     shutil.copytree(ROOT,project,dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns('db','incremental_db','obj_*','__pycache__','.git','dist'))
+                    ignore=shutil.ignore_patterns('db','incremental_db','obj_*','__pycache__','.git','dist','cart*.gbc'))
     output_name=('quartus-se' if se else 'quartus-browser-startup' if startup_reset else 'quartus-browser-reference' if reference_boot else
                  'quartus-browser-compressed' if compressed else 'quartus-browser' if browser else 'quartus')
     out=ROOT/'build'/output_name;out.mkdir(exist_ok=True)

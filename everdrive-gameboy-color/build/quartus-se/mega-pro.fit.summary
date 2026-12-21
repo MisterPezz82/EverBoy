@@ -1,12 +1,12 @@
-Fitter Status : Successful - Mon Dec 21 21:03:21 2026
+Fitter Status : Successful - Mon Dec 21 23:31:10 2026
 Quartus II 64-Bit Version : 13.1.4 Build 182 03/12/2014 SJ Web Edition
 Revision Name : mega-pro
 Top-level Entity Name : top
 Family : Cyclone IV E
 Device : EP4CE15F23C8
 Timing Models : Final
-Total logic elements : 12,536 / 15,408 ( 81 % )
-    Total combinational functions : 11,318 / 15,408 ( 73 % )
+Total logic elements : 12,467 / 15,408 ( 81 % )
+    Total combinational functions : 11,326 / 15,408 ( 74 % )
     Dedicated logic registers : 5,157 / 15,408 ( 33 % )
 Total registers : 5157
 Total pins : 250 / 344 ( 73 % )

@@ -34,7 +34,7 @@ def build(browser=False,compressed=False,reference_boot=False,startup_reset=Fals
     generated=prepare()
     (generated/'memory_quartus.sv').write_text((ROOT/'rtl/memory.sv').read_text().split('// Verilog-facing save-state')[0])
     root=provision()
-    project=CACHE/'public-everdrive-gameboy-color'
+    project=CACHE/'edapp3-everdrive-gameboy-color'
     # Exclude generated C++ objects and Quartus's mutable databases; never modify
     # the user's installed Quartus or other WSL toolchains.
     shutil.copytree(ROOT,project,dirs_exist_ok=True,
