@@ -1,12 +1,10 @@
-![EverBoy Direct](everboy-direct-2.3/res/banner.png)
+# EverBoy 3.0
 
-# EverBoy
+**Play Game Boy and Game Boy Color games straight from the Mega EverDrive Pro menu on your Mega Drive or Genesis.** Copy your own `.gb` and `.gbc` files onto the SD card and open a game from the menu. No converter, 32X or separate BIOS required.
 
-**Play your Game Boy and Game Boy Color games on a Mega Drive or Genesis with a Mega EverDrive Pro.** No 32X, separate BIOS or soldering. You will need a Windows PC for the converter and a fairly high tolerance for my choice of sound effects.
+**[Download EverBoy 3.0 for SD card](https://github.com/MisterPezz82/EverBoy/releases/download/v3.0/EverBoy-3.0.zip)** · [Setup & controls](docs/PLAY.md) · [Pezz's diary](docs/DIARY.md) · [Build guide](docs/BUILD.md) · [Credits](CREDITS.md)
 
-**[Download EverBoy for Windows](https://github.com/MisterPezz82/EverBoy/releases/latest/download/EverBoy-Windows.zip)** · [Setup & controls](docs/PLAY.md) · [Pezz's development diary](docs/DIARY.md) · [Build it](docs/BUILD.md) · [Credits](CREDITS.md)
-
-This is the **first public release**. The build says 2.3 because you missed an awful lot of me photographing a black telly. You're welcome.
+I spent ages making a Windows app that smashes a Game Boy cartridge into a Mega Drive. Then Krikzz told me how to make the whole thing unnecessary. Cheers, mate.
 
 | Super Mario Land · Game Boy | Donkey Kong Country · Game Boy Color |
 |:--:|:--:|
@@ -18,18 +16,23 @@ This is the **first public release**. The build says 2.3 because you missed an a
 
 ## From download to sofa
 
-1. Extract the Windows ZIP to a writable folder. Run **EverBoy Direct.exe**.
-2. Choose an empty parent folder. Drop in your own `.gb`, `.gbc` or ZIP files, or select a folder. Conversion starts immediately.
-3. Copy the resulting **Game Boy** and **Game Boy Color** folders intact to the SD card. Each gets its own `mapper.rbf` when you convert a game for it. **Keep the two folders separate.**
-4. Open a converted `.md` file from the normal EverDrive menu. **B** is handheld A, **A** is B, **C** is Select. Try **Start + C** to change LCD palette or shell colour.
+1. Back up your SD card, especially `MEGA/gamedata` and any existing `gb` or `gbc` handlers.
+2. Extract **EverBoy-3.0.zip**. Merge its `MEGA` folder into the root of the SD card. Keep the existing system files. You should end up with `MEGA/edapp/gb/app.md` and `MEGA/edapp/gbc/app.md`, each beside its own `mapper.rbf` and `config.txt`.
+3. Copy unzipped games to a normal games folder. Both formats can live together. Launch the **game** in the EverDrive menu. Leave the two `app.md` files in their system folders.
+4. **B** is handheld A, **A** is B, **C** is Select. **Start + C** changes the GB palette or GBC case colour.
 
-The ZIP includes the converter and both FPGA mappers, embedded in the EXE. You don't need to download the source or put anything in MEGA's system folders. The press animation is optional viewing. Sadly I have already watched it considerably more than I have played some of the games.
+## What actually ran on the telly?
 
-## Before you trust it with your Pokémon
+| On a real Mega Drive and Mega EverDrive Pro | Result reported |
+|---|---|
+| Super Mario Land | Played from a raw GB file |
+| Link’s Awakening | In-game save worked |
+| Pokémon Gold | Loaded and the clock worked |
+| Donkey Kong Country and Shantae | Both 4 MiB games ran |
 
-**Experimental.** Back up saves and start with disposable progress. Test saving, switching games and powering off before you commit to a long playthrough. Battery backup and clock persistence depend on the cartridge and firmware. Colour approximations and missed frames are still possible. Development focused on 60 Hz. [Known limits and troubleshooting](docs/PLAY.md#troubleshooting).
+The launcher also passed 68 simulated uploads. That's a transfer test, not a 68-game compatibility list. [Test details](EDAPP.md). Check your saves before trusting a long playthrough. Colour approximation and frame drops are still possible, and development focused on 60 Hz.
 
-Development builds ran on real hardware. The public colour mapper was rebuilt with blank startup artwork in the open-source bootstrap. That final build still needs a console retest. [Please report what works or breaks](https://github.com/MisterPezz82/EverBoy/issues) with console, region, firmware, game revision and reproduction steps. Leave ROMs, conversions, saves and personal paths out of reports.
+[Report a problem](https://github.com/MisterPezz82/EverBoy/issues) with the console model, region, firmware, game revision, file extension and steps to reproduce. Please leave ROMs, saves and personal paths out of reports.
 
 ## A word about the AI slop
 
@@ -38,4 +41,3 @@ Yes. Loads. I used ChatGPT and Codex throughout for code, HDL, the converter, gr
 The hard work that made this possible started long before I turned up. **Till Harbaum, the MiST and MiSTer Game Boy developers, Krikzz, the SameBoy and T80 contributors** and many others deserve the credit. [Full acknowledgements, upstream revisions and licences](CREDITS.md).
 
 Unofficial hobby project by **Pezz 82**. No affiliation with or endorsement by the hardware makers, game publishers or upstream projects. The software is GPL-3.0-or-later with third-party notices as detailed in the credits. Game screenshots are excluded from that licence.
-

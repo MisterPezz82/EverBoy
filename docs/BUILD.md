@@ -1,21 +1,10 @@
 # Building EverBoy
 
-[Home](../README.md) · [Source credits](../CREDITS.md) · [Framebuffer notes](../everboy-direct-2.3/README.md)
+[Home](../README.md) Â· [Source credits](../CREDITS.md) Â· [Framebuffer notes](../everboy-direct-2.3/README.md)
 
-## Windows converter and distributable
+## Native EDAPP build
 
-On Windows with 64-bit .NET Framework 4.x and Python 3.12+, open PowerShell from the repository root. Use a fresh checkout to avoid old conversion outputs.
-
-```powershell
-Set-Location everboy-direct-2.3
-.\Build.ps1
-python test_converter.py
-python package.py
-```
-
-The script compiles the WinForms app using Framework64's C# compiler and embeds both mapper bitstreams, four 68000 templates, artwork and sounds. The GUI and batch mode use the same converter. Tests create temporary synthetic inputs, exercise header checks, mixed ZIPs, size limits and save metadata. Packaging checks both emitted mappers against the FPGA outputs and writes `build/EverBoy-Windows.zip` with only the EXE, readme and licences. Keep assertions enabled.
-
-The artwork is already rendered. To regenerate the banner and console illustrations run `python banner.py` with resvg-py and Windows fonts including Arial and Impact. The drawing code lives in `mk1.py`. The sound generator uses NumPy.
+For 3.0 use `build_edapp.py`. The historical converter directory name is retained because it also contains the shared 68000 and bezel sources. For the original Windows converter use the [v2.3 tree and build guide](https://github.com/MisterPezz82/EverBoy/blob/v2.3/docs/BUILD.md).
 
 ## FPGA and console launchers
 
@@ -28,10 +17,24 @@ sudo apt-get install skopeo proot gcc-m68k-linux-gnu binutils-m68k-linux-gnu ver
 sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/everboy-tools
 (cd everdrive-gameboy && python3 tools/quartus_rootfs.py --se)
 (cd everdrive-gameboy-color && python3 tools/quartus_rootfs.py --se)
-(cd everboy-direct-2.3 && python3 build_hosts.py)
+(cd everboy-direct-2.3 && python3 build_edapp.py)
 ```
 
-To rebuild only the 68000 launchers, skip the two Quartus commands and use the supplied mapper outputs. Check each `build/quartus-se/mega-pro.fit.summary` and `mega-pro.sta.summary` before distributing a new mapper. `build_hosts.py` compiles the two systems with and without RTC, checks their lengths and copies the matching mapper outputs into `res`. Rebuild the Windows app afterwards. The identical mapper files under `res` and `build/quartus-se` are intentional.
+To rebuild only the 68000 launchers, skip the two Quartus commands and use the supplied mapper outputs. Check each `build/quartus-se/mega-pro.fit.summary` and `mega-pro.sta.summary` before distributing a new mapper. `build_edapp.py` builds the two 16 KiB launchers and copies each matching mapper and configuration into `dist/MEGA/edapp/gb` or `gbc`. Run `python3 package_edapp.py` from the repository root to make the SD ZIP. The older `res` files are for Direct only.
+
+## Native loader regression
+
+With MAME at `/usr/games/mame` and Icarus Verilog installed, run from the repository root. Substitute your own local dump paths. These tests never write to the SD card.
+
+```sh
+python3 simulation/edapp.py "/path/to/game.gb" "/path/to/game.gbc"
+for d in everdrive-gameboy everdrive-gameboy-color; do
+  iverilog -g2012 -i -DEVERBOY_SE -DEVERBOY_BROWSER -DEVERBOY_REFERENCE_BOOT -DEVERBOY_STARTUP_RESET -DMEGA_L1_16 -s tb_edapp -o dist/window "$d"/rtl/top.sv "$d"/rtl/everboy_mapper.sv simulation/tb_edapp.sv
+  vvp dist/window
+done
+```
+
+The first test executes the 68000 launcher against mock registers and compares each uploaded word. The second checks physical source addresses, page readback and lockout, omitting the handheld core. [What the tests cover](../EDAPP.md).
 
 ## Colour regression
 
@@ -39,7 +42,7 @@ From `everboy-direct-2.3` with Verilator 5, GNU make, g++ and NumPy installed, r
 
 ## Replaying pixels
 
-The [gallery](GALLERY.md) uses a framebuffer replay, not a complete Mega Drive emulator. Supply 240 sequential 160 × 144 frames in raster order as little-endian 16-bit words without headers. Use shade indices 0–3 on GB, or R in bits 0–4, G in 5–9 and B in 10–14 on GBC. The harness feeds pixel, LCD mode and host handshake signals into Verilator. Commercial input streams are excluded.
+The [gallery](GALLERY.md) uses a framebuffer replay, not a complete Mega Drive emulator. Supply 240 sequential 160 Ã— 144 frames in raster order as little-endian 16-bit words without headers. Use shade indices 0â€“3 on GB, or R in bits 0â€“4, G in 5â€“9 and B in 10â€“14 on GBC. The harness feeds pixel, LCD mode and host handshake signals into Verilator. Commercial input streams are excluded.
 
 From the repository root, with a local `input.raw` for GBC, run the following.
 

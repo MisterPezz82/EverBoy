@@ -80,6 +80,18 @@ I spotted a suspicious grey rectangle on Campbell's face in Metal Gear Solid. We
 
 ![Campbell explaining the situation considerably better than I have](screens/metal.png)
 
+## The day I made my favourite bit redundant
+
+Remember that lovely animated cartridge press? I even went back and had the 16-BIT lettering fixed. Then Krikzz suggested building EverBoy as an EDAPP, the same way the EverDrive menu launches its NES emulator. I'd spent all that time teaching a Mega Drive to browse an SD card. I was holding a cartridge with a perfectly good file browser on it.
+
+The clever bit is where the menu puts your game. With `INC_MODE=0` it loads our 16 KiB program and places the raw game immediately afterwards. The extension picks the mapper. The 68000 moves into work RAM and streams the banks across. No second trip to the card to fetch the game. No conversion queue. I have made the sound effects significantly quieter.
+
+This did leave us 16 KiB short on a full 4 MiB cartridge. The old page selector stopped one page too soon. Even if we let it through, adding one to a two-bit three wrapped back to zero. The last bank would have taken us straight back to the beginning. We kept the extra address bit and checked all 2,097,152 word addresses on each mapper. The bottom of the window stays put so the boot vectors don't wander off.
+
+Then came the reports from the telly. Super Mario Land played. Zelda saved. Pokémon Gold's clock worked. Donkey Kong Country ran. So did Shantae. Both of those last two fill the whole 4 MiB.
+
+For once, “works” was quite enough detail. Thanks again, Krikzz. The [cartridge press](https://github.com/MisterPezz82/EverBoy/releases/tag/v2.3) is enjoying a well-earned early retirement.
+
 ## Who did what?
 
 I asked ChatGPT and Codex to help build it, and then kept asking. Code, FPGA logic, tests, illustrations, the Windows cartridge-smashing contraption and this diary all had substantial AI involvement. I tested on the actual kit, pestered Krikzz, made decisions and supplied the technical feedback you've read above. “Still green” remains one of my more concise contributions.

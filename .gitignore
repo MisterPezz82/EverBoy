@@ -17,3 +17,5 @@ everdrive-*/build/
 everboy-direct-2.3/app/*
 !everboy-direct-2.3/app/Read me.txt
 !everboy-direct-2.3/app/LICENSES.txt
+
+/dist/

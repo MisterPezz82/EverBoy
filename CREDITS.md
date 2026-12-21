@@ -11,7 +11,7 @@ EverBoy is a port and integration built on other people's work. If I ever accide
 
 ## The cartridge
 
-- **Krikzz**, creator of the EverDrive, for the hardware, the [Mega EverDrive Pro SE example](https://github.com/krikzz/mega-ed-pub/tree/80708bec1c89813458ec02b6b364363addb8269d/fpga/fpga_pro/SE), [Mega-RV](https://github.com/krikzz/mega-rv/tree/221dbbd2a4a795e8d48e20d11f3e1b8a0f148a4d/engine), MCU transport and direct advice about reset, work RAM, interrupts and the VDP. A short reply saved me a long career as a manufacturer of black rectangles.
+- **Krikzz**, creator of the EverDrive, for the hardware, the [Mega EverDrive Pro SE example](https://github.com/krikzz/mega-ed-pub/tree/80708bec1c89813458ec02b6b364363addb8269d/fpga/fpga_pro/SE), [Mega-RV](https://github.com/krikzz/mega-rv/tree/221dbbd2a4a795e8d48e20d11f3e1b8a0f148a4d/engine), MCU transport and direct advice about reset, work RAM, interrupts and the VDP. He also suggested using [EDAPP](https://github.com/krikzz/mega-ed-pub/tree/master/edapp), which is how 3.0 launches raw games from the menu. A short reply saved me a long career as a manufacturer of black rectangles.
 - **Evan Amos** for the [public-domain PAL Mega Drive reference photograph](https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-EU-Mk1-wController-FL.png) behind the app's console illustration.
 - Thanks to the people behind **Verilator, PyBoy, MAME, GHDL, Icarus Verilog, GCC, binutils** and [Raetro's FPGA tool environment](https://github.com/raetro/sdk-docker-fpga) for making the build, testing and diagnostic work possible.
 
